@@ -1,3 +1,6 @@
 [submodule "gizmos/pingcremental"]
 	path = gizmos/pingcremental
 	url = https://github.com/MonkeysWithPie/pingcremental-web
+[submodule "gizmos/tempo-and-tuplets"]
+	path = gizmos/tempo-and-tuplets
+	url = https://github.com/MonkeysWithPie/tempo-and-tuplets
