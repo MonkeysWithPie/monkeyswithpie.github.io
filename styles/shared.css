@@ -1,0 +1,183 @@
+body {
+    --bg: #20201e;
+    --bg-darker: #0f0f0f;
+
+    --text-darker: #a0a0a0;
+    --text: #e1e1e1;
+    --text-brighter: white;
+    --text-im: #e1e1e1;
+    
+    --accent-dark: #8f531fac;
+    --accent: #f09636;
+
+    --good: #9cee9c;
+    --bad: #e17171;
+
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    font-family: "Exo 2", Tahoma, sans-serif;
+
+    --fade-bg: rgb(from var(--bg-darker) r g b / 0.06);
+    background-image: repeating-linear-gradient(45deg, transparent 0px 30px, 
+        var(--fade-bg) 30px 60px);
+}
+
+body.light {
+    --bg: #f0f0f0;
+    --bg-darker: #dfdfdf;
+
+    --text-darker: #505050;
+    --text: #252525;
+    --text-brighter: black;
+
+    --accent-dark: #be712d45;
+    --accent: #a96217;
+
+    --good: #249524;
+    --bad: #ab1919;
+
+    --fade-bg: rgb(from var(--bg-darker) r g b / 0.15);
+}
+
+.tooltip-container {
+    inset: unset;
+    position: absolute;
+    top: calc(anchor(bottom) + 5px);
+    transform: translateY(5px);
+    opacity: 0;
+
+    justify-self: anchor-center;
+    margin: 0;
+    padding: 8px;
+
+    transition: opacity 0.2s, transform 0.2s,
+        overlay 0.2s, display 0.2s;
+    transition-behavior: allow-discrete;
+
+    max-width: min(50%, 300px);
+    color: var(--text);
+
+    border: none;
+    background-color: rgb(from var(--bg-darker) r g b / 0.9);
+}
+
+/* https://stackoverflow.com/questions/28365839/dashed-border-animation-in-css3-animation */
+.tooltip-container, .border-rotate {
+    --b: rgb(from var(--text-darker) r g b / 0.6);
+    background-image: linear-gradient(90deg, var(--b) 50%, transparent 50%), 
+        linear-gradient(90deg, var(--b) 50%, transparent 50%), 
+        linear-gradient(0deg, var(--b) 50%, transparent 50%), 
+        linear-gradient(0deg, var(--b) 50%, transparent 50%);
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-size: 15px 2px, 15px 2px, 2px 15px, 2px 15px;
+    background-position: left top, right bottom, left bottom, right top;
+    animation: border-rotate 2s infinite linear;
+}
+
+@keyframes border-rotate {
+    0% {
+        background-position: left top, right bottom, left bottom, right top;
+    }
+
+    100% {
+        background-position: left 15px top, right 15px bottom, 
+            left bottom 15px, right top 15px;
+    }
+}
+
+/* firefox doesn't support animating the close for this, potentially worth fixing? */
+.tooltip-container:popover-open {
+    transform: translateY(-5px);
+    opacity: 1;
+}
+
+@starting-style {
+    .tooltip-container:popover-open {
+        transform: translateY(0);
+        opacity: 0;
+    }
+}
+
+
+h1 {
+    clip-path: polygon(0.8em 0%, 100% 0%, calc(100% - 0.8em) 100%, 
+        100% 100%, 0% 100%, 0.8em 0%);
+    background-color: var(--c);
+    color: var(--text-im);
+    display: inline-block;
+    padding: 2px 30px 6px 30px;
+    font-size: 32px;
+
+    margin: 0px;
+}
+
+.right-sliced {
+    padding: 2px 24px 2px 8px;
+}
+
+.for-header {
+    margin: 20px 0;
+    display: flex;
+    width: 100%;
+    overflow: clip;
+}
+
+.header-bars {
+    display: flex;
+}
+.header-bars > div {
+    height: 100%;
+}
+.bar-svg {
+    height: 100%;
+    width: auto;
+    animation: bar-move-out 10s normal infinite linear;
+    position: relative;
+    z-index: -1;
+}
+.bar-svg path {
+    animation: bar-fade-out 10s normal infinite linear;
+}
+@keyframes bar-move-out {
+    0% {
+        transform: translateX(calc(-40px + var(--offset)));
+    }
+
+    100% {
+        transform: translateX(calc(180px + var(--offset)));
+    }
+}
+@keyframes bar-fade-out {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+p {
+    margin: 3px 0;
+}
+p strong {
+    font-weight: bold;
+    color: var(--text-brighter);
+}
+
+a {
+    color: var(--accent)
+}
+a:visited {
+    color: var(--accent)
+}
+
+
+.text-section {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 8px 8px;
+}

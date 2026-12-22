@@ -1,0 +1,11 @@
+.tooltip-container, .border-rotate {
+    animation: none;
+}
+
+.tooltip-container, .tooltip-container:popover-open {
+    transform: translateY(0);
+}
+
+.bar-svg, .bar-svg path {
+    animation-play-state: paused;
+}

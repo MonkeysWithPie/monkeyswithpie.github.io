@@ -4,5 +4,32 @@
 
 .item {
     flex-grow: 0;
-    position: relative
+    position: relative;
+    animation: text-wave 3s infinite alternate ease-in-out, 
+        text-shift 2s infinite alternate linear;
+}
+
+@keyframes text-wave {
+    0% {
+        transform: translateY(4px);
+    }
+
+    100% {
+        transform: translateY(-4px);
+    }
+}
+@keyframes text-shift {
+    0% {
+        color: #fcf7e1;
+    }
+
+    100% {
+        color: #fae99f
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item {
+        animation: text-shift 2s infinite alternate linear;
+    }
 }

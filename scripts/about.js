@@ -1,56 +1,9 @@
 const tooltips = document.getElementsByClassName("tooltip")
 const badges = document.getElementsByClassName("badge")
 
-function addPopoverListeners(tooltip, source) {
-    const open = () => {
-        tooltip.showPopover({ source })
-    }
-
-    const close = () => {
-        tooltip.hidePopover()
-    }
-
-    source.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            open()
-        }
-    })
-    source.addEventListener("mouseover", open)
-    source.addEventListener("mouseout", close)
-    source.addEventListener("focus", open)
-    source.addEventListener("blur", close)
-}
-
 for (const badge of badges) {
     const tooltip = badge.getElementsByClassName("tooltip-container")[0]
     addPopoverListeners(tooltip, badge)
-}
-
-const headers = document.getElementsByClassName("for-header")
-const barSvg = `<svg width="27.5" height="32" viewBox="0 0 27.5 32" xmlns="http://www.w3.org/2000/svg" class="bar-svg">
-<path style="fill:#000000;fill-opacity:1;stroke:var(--c);stroke-width:8;stroke-dasharray:none;stroke-opacity:1"
-d="M 26.760878,-7.6962025 0.97184841,38.413502"/>
-</svg>`
-
-const timePerBar = 2500;
-let exOffset = 0;
-for (const header of headers) {
-    const headerBar = header.getElementsByClassName("header-bars")[0]
-    exOffset += (Math.random() * timePerBar * 0.4) + 300
-    for (let i = 0; i < 4; i++) {
-        const barSvgContainer = document.createElement("div")
-        barSvgContainer.innerHTML = barSvg
-        headerBar.appendChild(barSvgContainer)
-        const svg = barSvgContainer.getElementsByClassName("bar-svg")[0]
-
-        svg.getAnimations().forEach((animation) => {
-            animation.currentTime = i * timePerBar + exOffset
-        })
-        svg.style.setProperty("--offset", `-${svg.clientWidth * i}px`)
-        barSvgContainer.getElementsByTagName("path")[0].getAnimations().forEach((animation) => {
-            animation.currentTime = i * timePerBar + exOffset
-        })
-    }
 }
 
 function updateCurrentTime() {

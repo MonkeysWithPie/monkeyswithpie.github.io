@@ -14,48 +14,6 @@
     font-display: swap;
 }
 
-body {
-    --bg: #20201e;
-    --bg-darker: #0f0f0f;
-
-    --text-darker: #a0a0a0;
-    --text: #e1e1e1;
-    --text-brighter: white;
-    --text-im: #e1e1e1;
-    
-    --header-bg: #8f531fac;
-    --header-slice: #f09636;
-
-    --good: #9cee9c;
-    --bad: #e17171;
-
-    background-color: var(--bg);
-    color: var(--fc, var(--text));
-    margin: 0;
-    font-family: "Exo 2", Tahoma, sans-serif;
-
-    --fade-bg: rgb(from var(--bg-darker) r g b / 0.06);
-    background-image: repeating-linear-gradient(45deg, transparent 0px 30px, 
-        var(--fade-bg) 30px 60px);
-}
-
-body.light {
-    --bg: #f0f0f0;
-    --bg-darker: #dfdfdf;
-
-    --text-darker: #505050;
-    --text: #252525;
-    --text-brighter: black;
-
-    --header-bg: #be712d45;
-    --header-slice: #a96217;
-
-    --good: #249524;
-    --bad: #ab1919;
-
-    --fade-bg: rgb(from var(--bg-darker) r g b / 0.15);
-}
-
 noscript {
     display: block;
     text-align: center;
@@ -68,7 +26,7 @@ noscript {
     margin-top: 10px;
     display: flex;
     flex-direction: row;
-    background-color: var(--header-bg);
+    background-color: var(--accent-dark);
     justify-content: center;
 }
 
@@ -91,10 +49,6 @@ noscript {
     margin-top: 6px;
 }
 
-.slice-clipped {
-    padding: 2px 24px 2px 8px;
-}
-
 #name {
     color: black;
     clip-path: polygon(0% 0%, calc(100% - ((1em + 4px) * 0.8)) 0%, 
@@ -112,7 +66,7 @@ noscript {
 
     width: 70%;
     height: min-content;
-    background-color: var(--header-slice);
+    background-color: var(--accent);
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - (var(--badge-size) * 0.8)) 100%, 
         100% 100%, 0% 100%, 0% 0%);
     display: flex;
@@ -121,7 +75,7 @@ noscript {
 
 #pronouns {
     padding: 0px 20px 0px 6px;
-    background-color: var(--header-slice);
+    background-color: var(--accent);
     color: var(--bg);
     font-size: min(1em, 3vw);
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - 0.8em) 100%, 
@@ -145,65 +99,6 @@ noscript {
     margin: 0px 2px;
 }
 
-.tooltip-container {
-    inset: unset;
-    position: absolute;
-    top: calc(anchor(bottom) + 5px);
-    transform: translateY(5px);
-    opacity: 0;
-
-    justify-self: anchor-center;
-    margin: 0;
-    padding: 8px;
-
-    transition: opacity 0.2s, transform 0.2s,
-        overlay 0.2s, display 0.2s;
-    transition-behavior: allow-discrete;
-
-    max-width: min(50%, 300px);
-    color: var(--text);
-
-    border: none;
-    background-color: rgb(from var(--bg-darker) r g b / 0.9);
-}
-
-/* https://stackoverflow.com/questions/28365839/dashed-border-animation-in-css3-animation */
-.tooltip-container, .border-rotate {
-    --b: rgb(from var(--text-darker) r g b / 0.6);
-    background-image: linear-gradient(90deg, var(--b) 50%, transparent 50%), 
-        linear-gradient(90deg, var(--b) 50%, transparent 50%), 
-        linear-gradient(0deg, var(--b) 50%, transparent 50%), 
-        linear-gradient(0deg, var(--b) 50%, transparent 50%);
-    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-    background-size: 15px 2px, 15px 2px, 2px 15px, 2px 15px;
-    background-position: left top, right bottom, left bottom, right top;
-    animation: border-rotate 2s infinite linear;
-}
-
-@keyframes border-rotate {
-    0% {
-        background-position: left top, right bottom, left bottom, right top;
-    }
-
-    100% {
-        background-position: left 15px top, right 15px bottom, 
-            left bottom 15px, right top 15px;
-    }
-}
-
-/* firefox doesn't support animating the close for this, potentially worth fixing? */
-.tooltip-container:popover-open {
-    transform: translateY(-5px);
-    opacity: 1;
-}
-
-@starting-style {
-    .tooltip-container:popover-open {
-        transform: translateY(0);
-        opacity: 0;
-    }
-}
-
 
 .tooltip-title {
     font-weight: bold;
@@ -218,88 +113,8 @@ noscript {
     font-size: 0.8em;
 }
 
-.text-section {
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 8px 8px;
-}
-
 #main-section > div:not(#tldr) {
     margin-top: 35px;
-}
-
-h1 {
-    clip-path: polygon(0.8em 0%, 100% 0%, calc(100% - 0.8em) 100%, 
-        100% 100%, 0% 100%, 0.8em 0%);
-    background-color: var(--c);
-    display: inline-block;
-    padding: 2px 30px 6px 30px;
-    font-size: 32px;
-
-    margin: 0px;
-}
-
-.for-header {
-    margin: 20px 0;
-    display: flex;
-    width: 100%;
-    overflow: clip;
-}
-
-.header-bars {
-    display: flex;
-}
-.header-bars > div {
-    height: 100%;
-}
-.bar-svg {
-    height: 100%;
-    width: auto;
-    animation: bar-move-out 10s normal infinite linear;
-    position: relative;
-    z-index: -1;
-}
-.bar-svg path {
-    animation: bar-fade-out 10s normal infinite linear;
-}
-@keyframes bar-move-out {
-    0% {
-        transform: translateX(calc(-40px + var(--offset)));
-    }
-
-    100% {
-        transform: translateX(calc(180px + var(--offset)));
-    }
-}
-@keyframes bar-fade-out {
-    0% {
-        stroke-width: 8px;
-        opacity: 1;
-    }
-
-    25% {
-        stroke-width: 6px;
-        opacity: 1;
-    }
-
-    90% {
-        stroke-width: 0.8px;
-        opacity: 0;
-    }
-
-    100% {
-        stroke-width: 0px;
-        opacity: 0;
-    }
-}
-
-p {
-    margin: 3px 0;
-}
-p strong {
-    font-weight: bold;
-    color: var(--text-brighter);
 }
 
 #current-time {
@@ -835,17 +650,3 @@ footer {
     width: 100%;
     background-color: var(--bg-darker);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .tooltip-container, .border-rotate {
-        animation: none;
-    }
-
-    .tooltip-container, .tooltip-container:popover-open {
-        transform: translateY(0);
-    }
-
-    .bar-svg, .bar-svg path {
-        animation-play-state: paused;
-    }
-};

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>morky.dev</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="styles/shared.css">
+        <link rel="stylesheet" href="styles/reduced-motion.css" media="(prefers-reduced-motion: reduce)">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div id="errorcode-flavor">
+            404
+        </div>
+        <div class="text-section">
+            <h1 id="under-construction" style="--c: #610000">...LOST?</h1>
+            <p>seems like you've stumbled into a link that doesn't actually go anywhere.</p>
+            <p>if you'd like, you can go back to the <a href="/index.html">home page</a>, or you can just hang out here, i guess!</p>
+        </div>
+        <style>
+            .for-header {
+                justify-content: center;
+            }
+            body {
+                overflow-x: hidden;
+            }
+
+            #errorcode-flavor {
+                position: relative;
+                width: min-content;
+                height: 60px;
+
+                font-size: 100px;
+                font-weight: 700;
+                color: rgb(from var(--bg-darker) r g b / 0.5);
+                z-index: -10;
+                
+                text-wrap: nowrap;
+                user-select: none;
+                -webkit-user-select: none;
+
+                animation: scroll-right 10s infinite linear forwards;
+            }
+
+            @keyframes scroll-right {
+                0% {
+                    transform: translateX(0px);
+                }
+
+                100% {
+                    transform: translateX(calc(0px - var(--loop-width)))
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #errorcode-flavor {
+                    animation: none;
+                }
+            }
+        </style>
+        <script src="scripts/shared.js"></script>
+        <script>
+            const scroller = document.getElementById("errorcode-flavor");
+            const scrollerWidth = scroller.clientWidth;
+
+            scroller.style.setProperty("--loop-width", `${scrollerWidth}px`)
+
+            scroller.innerText = (scroller.innerText).repeat(Math.ceil(window.innerWidth / scrollerWidth) + 1)
+        </script>
+    </body>
+
+</html>
