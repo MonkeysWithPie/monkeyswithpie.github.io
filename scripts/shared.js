@@ -55,3 +55,51 @@ for (const header of headers) {
     }
     exOffset += (Math.random() * timePerBar * 0.4) + 300
 }
+
+// navbar setup
+const nav = document.createElement("nav")
+const navContainer = document.createElement("div")
+navContainer.id = "nav-container";
+const homeIcon = document.createElement("div")
+homeIcon.id = "to-home"
+const image = document.createElement("img");
+image.id = "home-img";
+image.src = "/images/mono.svg"
+const link = document.createElement("a")
+link.href = "/"
+link.id = "home-link"
+link.appendChild(image);
+
+homeIcon.appendChild(link);
+navContainer.appendChild(homeIcon);
+const pageName = document.getElementById("page-name-placeholder").innerText;
+const nameDisplay = document.createElement("h1");
+nameDisplay.innerText = pageName;
+nameDisplay.id = "page-name";
+navContainer.appendChild(nameDisplay)
+nav.appendChild(navContainer);
+
+document.body.insertBefore(nav, document.body.children[0])
+
+function updateCollapsed(collapsed) {
+    nav.classList.toggle("collapsed", collapsed)
+}
+
+window.addEventListener("scroll", (e) => {
+    if (window.scrollY > 10)
+        updateCollapsed(!(link.matches(":focus")));
+    else
+        updateCollapsed(false);
+})
+link.addEventListener("focus", (e) => {
+    updateCollapsed(false)
+})
+link.addEventListener("blur", () => {
+    updateCollapsed(window.scrollY > 10)
+})
+nav.addEventListener("mouseenter", () => {
+    updateCollapsed(false);
+})
+nav.addEventListener("mouseleave", () => {
+    updateCollapsed(window.scrollY > 10)
+})

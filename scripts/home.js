@@ -24,6 +24,6 @@ if (headerText) {
         newElement.setAttribute("class", "item")
 
         headerText.appendChild(newElement);
-        startAni(newElement, i / letters.length)
+        startAni(newElement, i * 1.4 / letters.length)
     };
 }

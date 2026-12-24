@@ -12,6 +12,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
     </head>
     <body>
+        <div id="page-name-placeholder">uhh...</div>
         <div id="errorcode-flavor">
             404
         </div>
@@ -64,10 +65,15 @@
         <script>
             const scroller = document.getElementById("errorcode-flavor");
             const scrollerWidth = scroller.clientWidth;
+            const oldScrollText = scroller.innerText
 
             scroller.style.setProperty("--loop-width", `${scrollerWidth}px`)
 
-            scroller.innerText = (scroller.innerText).repeat(Math.ceil(window.innerWidth / scrollerWidth) + 1)
+            scroller.innerText = (oldScrollText).repeat(Math.ceil(window.innerWidth / scrollerWidth) + 1)
+
+            window.addEventListener("resize", () => {
+                scroller.innerText = (oldScrollText).repeat(Math.ceil(window.innerWidth / scrollerWidth) + 1)
+            })
         </script>
     </body>
 

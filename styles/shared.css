@@ -112,6 +112,22 @@ h1 {
     margin: 0px;
 }
 
+p {
+    margin: 3px 0;
+}
+p strong {
+    font-weight: bold;
+    color: var(--text-brighter);
+}
+
+a {
+    color: var(--accent)
+}
+a:visited {
+    color: var(--accent)
+}
+
+
 .right-sliced {
     padding: 2px 24px 2px 8px;
 }
@@ -158,26 +174,76 @@ h1 {
     }
 }
 
-
-p {
-    margin: 3px 0;
-}
-p strong {
-    font-weight: bold;
-    color: var(--text-brighter);
-}
-
-a {
-    color: var(--accent)
-}
-a:visited {
-    color: var(--accent)
-}
-
-
 .text-section {
     max-width: 800px;
     margin-left: auto;
     margin-right: auto;
     padding: 8px 8px;
+}
+
+#page-name-placeholder {
+    display: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 50px;
+    width: min-content;
+    padding: 0;
+}
+#nav-container {
+    height: 50px;
+    padding: 2px 10px;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--accent-dark);
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 30px) 100%, 
+        100% 100%, 0% 100%, 0% 0%);
+
+    transition: width 0.3s, height 0.3s, background-color 0.3s, margin 0.3s, clip-path 0.3s;
+}
+#home-link {
+    display: inline-block;
+}
+#home-img {
+    height: 50px;
+    width: auto;
+    aspect-ratio: 1/1;
+    filter: brightness(70%);
+    user-select: none;
+    -webkit-user-select: none;
+    
+    transition: filter 0.3s, height 0.3s, width 0.3s, transform 0.3s;
+}
+#home-img:hover, #home-link:focus #home-img {
+    filter: brightness(90%);
+}
+#home-img:active {
+    filter: brightness(115%);
+    transform: scale(0.8);
+}
+#page-name {
+    margin: 0px 14px;
+    align-content: center;
+    --c: var(--bg-darker);
+    text-wrap: nowrap;
+    transition: font-size 0.3s, padding 0.3s, background-color 0.3s, margin 0.3s;
+}
+
+nav.collapsed #nav-container {
+    height: 35px;
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 20px) 100%, 
+        100% 100%, 0% 100%, 0% 0%);
+    background-color: var(--bg-darker);
+}
+nav.collapsed #home-img {
+    height: 35px;
+}
+nav.collapsed #page-name {
+    font-size: 24px;
+    padding: 0px 24px 0px 24px;
+    margin: 0px 8px;
+    --c: var(--bg)
 }
